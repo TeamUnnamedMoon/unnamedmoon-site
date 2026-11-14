@@ -38,7 +38,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><a href="https://unnamedmoon.com">UNNAMED MOON</a></div>
+    <div class="brand"><a href="index.html">UNNAMED MOON</a></div>
     <div class="lang">
       <button data-l="ko" class="on">한국어</button>
       <button data-l="ja">日本語</button>
@@ -228,5 +228,7 @@
     });
   });
 </script>
-</body>
+<script>
+(function(){const labels={ko:'홈페이지로 돌아가기',ja:'ホームページへ戻る',en:'Back to home'};document.querySelectorAll('.l').forEach(function(section){const lang=['ko','ja','en'].find(l=>section.classList.contains(l));const nav=document.createElement('p');nav.style.marginTop='40px';const a=document.createElement('a');a.href='index.html';a.textContent=labels[lang];nav.appendChild(a);section.appendChild(nav);});const requested=new URLSearchParams(location.search).get('lang');if(['ko','ja','en'].includes(requested))document.querySelector('[data-l="'+requested+'"]').click();document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('umLang',b.dataset.l)}catch(e){}}));})();
+</script></body>
 </html>
