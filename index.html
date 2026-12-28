@@ -1,488 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e18">
+  <title>언네임드문 주식회사 | Unnamed Moon Inc.</title>
+  <meta name="description" content="하나의 세계관에서 서로 다른 시대를 그리는 게임 스튜디오 언네임드문. Trauma Record, 봄의 소리는 마치 너와 닮아서, RE:FURBISHED HEARTS를 만나보세요.">
+  <link rel="icon" type="image/svg+xml" href="assets/moon.svg">
+  <link rel="preload" as="image" href="assets/trauma.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 28 16"><path d="M1 8h25M19 1l7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C14 13 13 14 0 16c13 2 14 3 16 16 2-13 3-14 16-16C19 14 18 13 16 0Z"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.9 2H22l-7.7 8.8L23.4 22h-7.1l-5.6-7.3L4.3 22H1.1l8.1-9.2L.5 2h7.3l5 6.7L18.9 2Zm-1.2 18h1.9L6.8 3.9h-2Z"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 3.5c-2.2 0-7.3.1-9 .6A3.2 3.2 0 0 0 .7 6.4a30.5 30.5 0 0 0 0 11.2A3.2 3.2 0 0 0 3 20c1.7.4 6.8.5 9 .5s7.3-.1 9-.5a3.2 3.2 0 0 0 2.3-2.4 30.5 30.5 0 0 0 0-11.2A3.2 3.2 0 0 0 21 4.1c-1.7-.5-6.8-.6-9-.6ZM9.6 15.7V8.3l6.4 3.7Z"/></symbol>
+  </svg>
 
-<!-- ✏️ 브라우저 탭에 표시되는 제목 (언어 전환 시 자동으로 바뀜 — 문구 수정은 맨 아래 번역 사전에서) -->
-<title>언네임드문 주식회사 | Unnamed Moon Inc.</title>
-<meta name="description" content="언네임드문 주식회사(Unnamed Moon Inc.)는 하나의 세계관으로 이어지는 내러티브 게임을 만드는 게임 스튜디오입니다.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-
-<style>
-  /* ═══════════════════════════════════════════
-     🎨 색상 설정 — 여기 값만 바꾸면 사이트 전체 색이 바뀜
-     ═══════════════════════════════════════════ */
-  :root {
-    --bg: #0d1120;          /* 배경색 */
-    --bg-card: #141a2e;     /* 카드 배경색 */
-    --accent: #e9ddbc;      /* 포인트 색 (제목, 강조) */
-    --text-sub: #aab3c8;    /* 보조 텍스트 색 */
-    --text-main: #e8ebf2;   /* 본문 텍스트 색 */
-    --line: rgba(170, 179, 200, 0.18); /* 구분선 색 */
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text-main);
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.7;
-    letter-spacing: -0.01em;
-  }
-
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-  /* ── 상단 메뉴 ── */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(13, 17, 32, 0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
-  .nav .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .nav .logo img { height: 30px; width: auto; display: block; }
-  .nav .logo span {
-    font-family: "Hahmlet", serif;
-    font-weight: 700; font-size: 1.02rem;
-    color: var(--accent); letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-  .nav .right { display: flex; align-items: center; gap: 22px; }
-  .nav ul { display: flex; gap: 22px; list-style: none; }
-  .nav ul a { color: var(--text-sub); text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
-  .nav ul a:hover, .nav ul a:focus-visible { color: var(--accent); }
-
-  /* 언어 전환 버튼 */
-  .lang { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
-  .lang button {
-    background: none; border: none; cursor: pointer;
-    color: var(--text-sub); font-size: 0.8rem;
-    font-family: inherit;
-    padding: 4px 9px; border-radius: 5px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .lang button:hover { color: var(--text-main); }
-  .lang button.on { background: var(--accent); color: var(--bg); font-weight: 600; }
-
-  /* ── 메인 비주얼 (히어로) ── */
-  .hero {
-    position: relative;
-    min-height: 480px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center;
-    padding: 100px 24px;
-    overflow: hidden;
-  }
-  .hero .bg {
-    position: absolute; inset: 0;
-    background-image: none; /* ✏️ 메인 비주얼 이미지 */
-    background-size: cover;
-    background-position: center;
-    z-index: 0;
-  }
-  .hero .bg::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(13,17,32,0.55), rgba(13,17,32,0.85));
-  }
-  .hero > * { position: relative; z-index: 1; }
-  .hero img.hero-logo { max-width: 320px; width: 70%; height: auto; margin-bottom: 24px; }
-  .hero h1 {
-    font-family: "Hahmlet", serif;
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
-  }
-  .hero .en {
-    color: var(--text-sub);
-    font-size: 0.95rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    margin-bottom: 30px;
-  }
-  .hero p.tagline { font-size: 1.1rem; max-width: 520px; margin: 0 auto; }
-
-  /* ── 섹션 공통 ── */
-  section { padding: 90px 0; border-top: 1px solid var(--line); }
-  .eyebrow {
-    color: var(--accent);
-    font-size: 0.8rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  h2 { font-family: "Hahmlet", serif; font-size: 1.7rem; font-weight: 500; margin-bottom: 28px; }
-  .about p { color: var(--text-sub); max-width: 640px; margin-bottom: 14px; }
-  .about strong { color: var(--text-main); font-weight: 600; }
-
-  /* ── 게임 카드 ── */
-  .game-list { display: grid; gap: 24px; }
-  .game {
-    border: 1px solid var(--line);
-    background: var(--bg-card);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: border-color 0.25s ease;
-  }
-  .game:hover { border-color: rgba(233, 221, 188, 0.45); }
-  .game img.cover {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-  }
-  .game .body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 8px; }
-  .game .status { font-size: 0.78rem; color: var(--accent); letter-spacing: 0.12em; }
-  .game h3 { font-family: "Hahmlet", serif; font-size: 1.25rem; font-weight: 500; }
-  .game .catch { font-size: 0.9rem; color: var(--text-main); font-style: italic; }
-  .game p { color: var(--text-sub); font-size: 0.95rem; }
-  .game a.link {
-    align-self: flex-start;
-    margin-top: 10px;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.88rem;
-    border-bottom: 1px solid rgba(233, 221, 188, 0.4);
-    padding-bottom: 2px;
-  }
-  .game a.link:hover { border-bottom-color: var(--accent); }
-
-  @media (min-width: 720px) {
-    .game-list { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  /* ── 회사 정보 ── */
-  .info dl { display: grid; grid-template-columns: 130px 1fr; row-gap: 14px; max-width: 640px; }
-  .info dt { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.08em; padding-top: 2px; }
-  .info dd { color: var(--text-main); font-size: 0.98rem; }
-  .info dd .sub { display: block; color: var(--text-sub); font-size: 0.85rem; margin-top: 2px; }
-  .info a { color: var(--text-main); text-decoration: none; border-bottom: 1px solid rgba(233, 221, 188, 0.4); }
-  .info a:hover { color: var(--accent); }
-
-  /* ── 푸터 ── */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 40px 0 60px;
-    color: var(--text-sub);
-    font-size: 0.82rem;
-    line-height: 1.9;
-  }
-  footer .legal { margin-top: 8px; }
-
-  @media (max-width: 640px) {
-    .nav { flex-wrap: wrap; }
-    .nav .right { width: 100%; justify-content: space-between; }
-    .nav ul { gap: 16px; }
-    .info dl { grid-template-columns: 1fr; row-gap: 4px; }
-    .info dt { margin-top: 14px; }
-  }
-
-/* Image preview: retain existing layout, official source images only */
-.nav .logo img { width:200px; height:auto; display:block; }
-.hero .bg { background-image:radial-gradient(ellipse at 20% 20%,rgba(75,74,130,.28),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(52,88,104,.22),transparent 60%); }
-.hero .bg::after { background:linear-gradient(to bottom,rgba(13,17,32,.1),rgba(13,17,32,.7)); }
-.hero img.hero-logo { width:min(84%,620px); max-width:620px; margin-bottom:20px; }
-.hero h1 { font-size:clamp(1.35rem,4vw,2rem); }
-.hero .en { font-size:.8rem; margin-bottom:20px; }
-.game img.cover { aspect-ratio:16 / 9; object-fit:contain; background:#0d1120; }
-.concept-cover { aspect-ratio:460 / 215; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(130deg,#122c37,#171a34); color:#a8d3ca; }
-.concept-cover span { font-size:clamp(1rem,2vw,1.5rem); line-height:1.2; letter-spacing:.1em; }
-.concept-cover small { font-size:.5rem; letter-spacing:.2em; margin-top:12px; opacity:.7; }
-@media(max-width:640px) { .nav .logo img { width:170px; } .hero { min-height:410px; padding:65px 18px; } }
-
-
-.store-links { display:flex; flex-wrap:wrap; column-gap:16px; row-gap:3px; margin-top:5px; }
-.store-links a.link { font-size:.78rem; }
-.game-languages{font-size:.85rem;color:#e8d8ac;line-height:1.6} #nintendo-links{display:contents}
-</style>
-<style id="concept-design">
-:root{--bg:#0a1019;--bg-card:#131c28;--accent:#e7dab9;--text-sub:#adb8c8;--line:#2a3543}
-.wrap{max-width:1240px;padding:0 40px}.nav{min-height:88px;padding:16px 0}.nav .logo img{height:34px}.nav ul a{display:flex;align-items:center;min-height:44px}.lang button{min-width:44px;min-height:44px;padding:8px}
-.hero{min-height:0;padding:52px 40px 32px;text-align:left;align-items:flex-start;max-width:1240px;margin:auto}.hero .bg,.hero-logo,.hero h1,.hero .en{display:none}.hero p.tagline{font-family:Hahmlet,serif;font-size:clamp(1.3rem,2.6vw,2.1rem);max-width:none;margin:0;line-height:1.5;color:var(--accent)}
-section{padding:72px 0;scroll-margin-top:100px}#games{border:0;padding-top:14px}.eyebrow{letter-spacing:.2em;font-size:12px}h2{font-size:30px;margin-bottom:28px}.game-list{display:grid;grid-template-columns:1fr;gap:34px}.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg-card);align-items:stretch}.game .cover{display:block;width:100%;height:100%;min-height:300px;aspect-ratio:16/9;object-fit:contain;background:#080c12}.game .body{padding:30px;display:flex;flex-direction:column;justify-content:center}.game h3{font-size:clamp(22px,2vw,30px);line-height:1.3;margin:14px 0}.game .body p{font-size:15px;line-height:1.8}.game .catch{font-size:14px;color:#c1b697}.status{font-size:11px;letter-spacing:.04em;color:var(--accent)}.store-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#nintendo-links{display:contents}.game a.link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #3b485a;border-radius:7px;font-size:12px;text-decoration:none;margin:0}.game a.link:hover{background:#253247;color:white}.game .body>a.link{align-self:flex-start;margin-top:18px}.about .wrap{display:grid;grid-template-columns:.7fr 1.3fr;column-gap:50px}.about .eyebrow{grid-column:1}.about h2{grid-column:1;grid-row:2/4;line-height:1.4}.about p[data-t]{grid-column:2;font-size:15px;margin-bottom:12px}.info{padding:50px 0}.info h2{font-size:24px}footer{padding:32px 0;text-align:center}#privacy-link{display:inline-flex;min-height:44px;align-items:center;margin-top:14px;font-size:13px}
-@media(max-width:760px){.wrap{padding:0 20px}.nav{flex-wrap:wrap;gap:8px;padding:12px 0}.nav .logo img{height:25px}.nav .right{gap:8px;width:auto}.nav{flex-direction:row;flex-wrap:nowrap}.nav .logo img{width:140px;height:auto}.nav nav{display:none}.lang button{min-width:44px;min-height:44px}.hero{padding:30px 20px 22px}.hero p.tagline{font-size:23px}.game{grid-template-columns:1fr;border-radius:12px}.game .cover{height:auto;min-height:0;aspect-ratio:16/9}.game .body{padding:24px 20px}.game h3{font-size:25px}.game-list{gap:24px}section{padding:46px 0}#games{padding-top:0}h2{font-size:27px;margin-bottom:20px}.about .wrap{display:block}.about h2{font-size:27px;margin-bottom:20px}.game a.link{min-height:48px;padding:10px 14px;font-size:13px}.store-links{gap:8px}.info dl{grid-template-columns:1fr;gap:6px}.info dt{margin-top:14px}.info dd{margin:0}.info .sub{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Unnamed Moon home">
-      <!-- ✏️ 상단 메뉴 로고. assets/art-4053534444686b56.png가 없으면 자동으로 숨겨지고 글자만 표시됨 -->
-      <img src="assets/art-4053534444686b56.png" alt="" onerror="this.style.display='none'">
-
-    </a>
-    <div class="right">
-      <nav aria-label="주 메뉴">
-        <ul>
-          <li><a href="#about" data-t="navAbout">소개</a></li>
-          <li><a href="#games" data-t="navGames">게임</a></li>
-          <li><a href="#company" data-t="navCompany">회사 정보</a></li>
-        </ul>
+  <a class="skip" href="#games" data-t="skip">게임 목록으로 건너뛰기</a>
+  <header class="mast">
+    <div class="frame mast-row">
+      <h1><a class="brand" href="#top"><img src="assets/studio.webp" width="620" height="137" alt="Unnamed Moon"></a></h1>
+      <nav id="navigation" data-label="menu" aria-label="주 메뉴">
+        <a href="#games" data-t="navGames">게임</a>
+        <a href="#about" data-t="navStudio">스튜디오</a>
+        <a href="#company" data-t="navCompany">회사 정보</a>
+        <div class="social">
+          <a href="https://x.com/teamunnamedmoon" target="_blank" rel="noopener" aria-label="X"><svg><use href="#x"/></svg></a>
+          <a href="https://www.youtube.com/@teamunnamedmoon" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#youtube"/></svg></a>
+        </div>
       </nav>
-      <!-- 언어 전환 버튼 -->
-      <div class="lang" role="group" aria-label="언어 선택">
-        <button type="button" data-lang="ko" lang="ko">한</button>
-        <button type="button" data-lang="ja" lang="ja">日</button>
-        <button type="button" data-lang="en" lang="en">EN</button>
+      <div class="languages" role="group" data-label="language" aria-label="언어 선택">
+        <button data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+        <button data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KR</button>
+        <button data-lang="en" lang="en" aria-label="English">EN</button>
       </div>
+      <button class="menu-switch" aria-controls="navigation" aria-expanded="false" data-label="menu" aria-label="주 메뉴"><span></span><span></span></button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-
-  <!-- ═══════════ 메인 비주얼 ═══════════ -->
-  <div class="hero">
-    <div class="bg" aria-hidden="true"></div>
-
-    <!-- ✏️ 큰 로고 이미지. assets/art-4053534444686b56.png가 없으면 자동으로 숨겨짐 -->
-    <img class="hero-logo" src="assets/art-4053534444686b56.png" alt="" onerror="this.style.display='none'">
-
-    <h1 data-t="heroTitle">언네임드문</h1>
-    <p class="en">Unnamed Moon Inc.</p>
-    <p class="tagline" data-t="tagline">오타쿠를 위한 게임을 만드는 스튜디오, 언네임드문입니다.</p>
-  </div>
-
-  <!-- ═══════════ 회사 소개 ═══════════ -->
-
-
-  <!-- ═══════════ 게임 목록 ═══════════ -->
-  <section id="games">
-    <div class="wrap">
-      <p class="eyebrow">Games</p>
-      <h2 data-t="gamesHeading">작품</h2>
-      <div class="game-list">
-
-        <!-- ── 게임 1: 봄의 소리 ── -->
-        <article class="game">
-          <img id="haru-cover" class="cover" src="assets/art-3144eed668fe685d.jpg" alt="The Sound of Spring Is Like You" onerror="this.style.display='none'">
-          <div class="body">
-            <span class="status" data-t="haruStatus">출시작 · PC / Switch / Mobile</span>
-            <h3 data-t="haruTitle">봄의 소리는 마치 너와 닮아서</h3>
-            <p data-t="haruDesc">일본의 여학교를 배경으로, 소녀와 소녀가 만나 서로를 통해 자신이 가고자 하는 길을 찾아 한발 한발 내딛어 가는 성장과 사랑의 과정을 담은 백합 키네틱 노벨. PC, Nintendo Switch, iOS, Android에서 만나보실 수 있습니다.</p>
-            <p id="haru-languages" class="game-languages"></p><div class="store-links"><a class="link" href="https://store.steampowered.com/app/3304840/" target="_blank" rel="noopener">Steam ↗</a><a class="link" href="https://store.onstove.com/ko/games/4440" target="_blank" rel="noopener">STOVE ↗</a><span id="nintendo-links"><a class="link" href="https://store.nintendo.co.kr/70010000135192" target="_blank" rel="noopener">Nintendo Switch ↗</a></span><a class="link" href="https://apps.apple.com/kr/app/id6802963005" target="_blank" rel="noopener">App Store ↗</a><a class="link" href="https://play.google.com/store/apps/details?id=com.UnnamedMoon.HaruNoOto" target="_blank" rel="noopener">Google Play ↗</a></div>
+  <main>
+    <section class="showcase" data-label="featured" aria-label="대표 작품">
+      <div class="stage" aria-live="polite">
+        <div data-feature="trauma" aria-hidden="false">
+          <img class="key-art" fetchpriority="high" width="2400" height="1350" src="assets/trauma.webp" alt="카가야, 렌, 아마라" data-alt="trArt">
+          <div class="feature-copy">
+            <h2><img class="tr-logo" src="assets/trauma-logo.webp" width="1080" height="523" alt="Trauma Record"></h2>
+            <p data-t="trLine">다섯 발의 탄환으로, 다섯 명의 마법사에게 복수를.</p>
+            <div class="actions">
+              <a class="primary" href="#trauma"><span data-t="detail">게임 소개</span><svg><use href="#arrow"/></svg></a>
+              <a class="trailer" href="https://youtu.be/wAU1QRXjQm4" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-t="watch">PV 보기</span></a>
+            </div>
           </div>
-        </article>
-
-        <!-- ── 게임 2: Trauma Record ── -->
-        <article class="game">
-          <img class="cover" src="assets/art-61ee1f860cc0d23d.jpg" alt="Trauma Record" onerror="this.style.display='none'">
-          <div class="body">
-            <span class="status" data-t="trStatus">개발 중 · 출시일 추후 안내</span>
-            <h3>Trauma Record</h3>
-            <p class="catch" data-t="trCatch">밤을 걷는다, 피웅덩이 위를 달린다, 영원을 끊어낸다. 복수를 위한 날개는 꺾이지 않으니.</p>
-            <p data-t="trDesc">박력 넘치는 액션을 중심으로 한 비주얼 노벨. 2명의 공략 가능한 히로인과 여러 갈래로 갈라지는 멀티 엔딩을 갖추고 있습니다.</p>
-            <a class="link" href="https://store.steampowered.com/app/3442310/Trauma_Record/" target="_blank" rel="noopener" data-t="steamLink">Steam에서 보기 →</a>
+        </div>
+        <div data-feature="spring" hidden aria-hidden="true">
+          <img class="key-art" src="assets/spring.webp" alt="옥상에서 마주 보고 웃는 아이리와 아오이" width="1920" height="1080" data-alt="springArt">
+          <div class="feature-copy">
+            <h2><img class="spring-logo" width="758" height="255" src="assets/spring-ko.webp" alt="봄의 소리는 마치 너와 닮아서"><span lang="en" class="en-title">The Sound of Spring<br>Is Like You</span></h2>
+            <p data-t="springLine">피아노를 그만둔 밤, 너의 노래를 들었다.</p>
+            <div class="actions">
+              <a class="primary" href="#spring"><span data-t="detail">게임 소개</span><svg><use href="#arrow"/></svg></a>
+              <a class="trailer" href="https://www.youtube.com/watch?v=ik-Bp0I1h6E" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-t="watch">PV 보기</span></a>
+            </div>
           </div>
-        </article>
-
-        <!-- ── 게임 3: RE:FURBISHED HEARTS ── -->
-        <article class="game">
-          <img class="cover" src="assets/art-abbdaa0759d76782.jpg" alt="RE:FURBISHED HEARTS">
-          <div class="body">
-            <span class="status" data-t="rhStatus">개발 중 · 2027 출시 목표</span>
-            <h3>RE:FURBISHED HEARTS</h3>
-            <p data-t="rhDesc">신네오도쿄를 배경으로 한 의료 시뮬레이터.</p>
+        </div>
+        <div data-feature="hearts" hidden aria-hidden="true">
+          <img class="key-art" src="assets/hearts.webp" width="1800" height="1800" alt="기계 손끝에 손을 뻗는 소녀" data-alt="heartsArt">
+          <div class="feature-copy">
+            <h2 class="hearts-logo">RE:FURBISHED<br>HEARTS</h2>
+            <p data-t="heartsLine">신네오도쿄의 뒷골목, 오늘도 진료를 시작합니다.</p>
+            <div class="actions">
+              <a class="primary" href="#hearts"><span data-t="detail">게임 소개</span><svg><use href="#arrow"/></svg></a>
+            </div>
           </div>
-        </article>
-
+        </div>
+        <div class="frame controls">
+          <button data-move="-1" data-label="prev" aria-label="이전 작품"><svg class="back"><use href="#arrow"/></svg></button>
+          <div class="meter" aria-hidden="true"><span id="current">01</span><i></i>03</div>
+          <button data-move="1" data-label="next" aria-label="다음 작품"><svg><use href="#arrow"/></svg></button>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="lineup frame" role="group" data-label="choose" aria-label="작품 선택">
+        <button data-select="trauma" aria-pressed="true">
+          <img alt="" src="assets/kagaya.webp">
+          <span class="genre" data-t="trGenre">사이버펑크 비주얼노벨</span>
+          <strong lang="en">Trauma Record</strong>
+        </button>
+        <button data-select="spring" aria-pressed="false">
+          <img alt="" src="assets/bench.webp">
+          <span class="genre" data-t="springGenre">백합 키네틱 노벨</span>
+          <strong data-t="springTitle">봄의 소리는 마치 너와 닮아서</strong>
+        </button>
+        <button data-select="hearts" aria-pressed="false">
+          <img alt="" src="assets/hearts.webp">
+          <span class="genre" data-t="heartsGenre">진료소 경영 시뮬레이션</span>
+          <strong lang="en">RE:FURBISHED HEARTS</strong>
+        </button>
+      </div>
+    </section>
 
-  <!-- ═══════════ 회사 정보 ═══════════ -->
-  <section id="about" class="about">
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h2 data-t="aboutHeading">같은 하늘 아래, 다른 시대의 이야기</h2>
-      <p data-t="aboutP1"><strong>언네임드문 주식회사</strong>는 한국과 일본 시장을 함께 겨냥한 내러티브 게임을 만드는 게임 스튜디오입니다.</p>
-      <p data-t="aboutP2">우리의 모든 작품은 하나의 세계관을 공유합니다. 현대를 배경으로 한 이야기에서 먼 미래의 도시까지, 각 작품은 서로 다른 시대와 장르를 오가며 같은 세계의 조각을 비춥니다. 한 작품을 플레이한 사람이 다음 작품에서 낯익은 이름을 발견하는 순간을 위해 게임을 만듭니다.</p>
-    </div>
-  </section>
-  <section id="company" class="info">
-    <div class="wrap">
-      <p class="eyebrow">Company</p>
-      <h2 data-t="companyHeading">회사 정보</h2>
+    <section class="content" id="games" aria-labelledby="games-title">
+      <h2 class="section-title" id="games-title"><svg><use href="#star"/></svg>Games</h2>
+      <article id="trauma" class="game">
+        <div class="gallery" data-gallery="trauma">
+          <img src="assets/kagaya.webp" width="1500" height="844" loading="lazy" alt="카가야 아게하" data-alt="kagaya">
+          <img src="assets/amara.webp" width="1500" height="844" loading="lazy" hidden alt="아마라 모건" data-alt="amara">
+          <img src="assets/barrage.webp" width="1500" height="844" loading="lazy" hidden alt="전탄사격" data-alt="barrage">
+          <img src="assets/trauma.webp" width="2400" height="1350" loading="lazy" hidden alt="카가야, 렌, 아마라" data-alt="trArt">
+        </div>
+        <div class="description">
+          <div class="meta"><span data-t="inDev">개발 중</span><span data-t="trGenre">사이버펑크 비주얼노벨</span></div>
+          <h3 lang="en">Trauma Record</h3>
+          <p data-t="trStory">10년 전의 상처를 안고 살아온 렌, 카가야, 아마라. 복수에 나선 세 사람은 다섯 명의 마법사를 쫓는다. 카가야와 아마라, 두 히로인의 이야기는 선택에 따라 여러 결말로 이어진다.</p>
+          <p class="platform" data-t="trPlatforms">PC · PlayStation 5 · Nintendo Switch · iOS · Android 출시 예정</p>
+          <div class="links">
+            <a href="https://store.steampowered.com/app/3442310/Trauma_Record/" target="_blank" rel="noopener" data-t="demo">Steam 체험판</a>
+            <a href="https://youtu.be/wAU1QRXjQm4" target="_blank" rel="noopener" data-t="official">공식 PV</a>
+          </div>
+        </div>
+      </article>
+      <article id="spring" class="game">
+        <div class="gallery" data-gallery="spring">
+          <img src="assets/school.webp" loading="lazy" width="1500" height="844" alt="봄날의 교실" data-alt="school">
+          <img src="assets/bench.webp" loading="lazy" width="1500" height="844" hidden alt="벤치에서 사진을 찍는 아이리와 아오이" data-alt="bench">
+          <img src="assets/fireworks.webp" loading="lazy" width="1920" height="1080" hidden alt="불꽃놀이를 바라보는 두 사람" data-alt="fireworks">
+          <img src="assets/spring.webp" loading="lazy" width="1920" height="1080" hidden alt="옥상에서 마주 보고 웃는 아이리와 아오이" data-alt="springArt">
+        </div>
+        <div class="description">
+          <div class="meta"><span data-t="released">출시작</span><span data-t="springGenre">백합 키네틱 노벨</span></div>
+          <h3 data-t="springTitle">봄의 소리는 마치 너와 닮아서</h3>
+          <p data-t="springStory">피아노를 그만둔 날 밤, 아이리는 공원에서 한 소녀의 노래를 듣는다. 새 학기 첫날, 같은 교실에서 그 목소리의 주인공 아오이를 다시 만난다. 두 사람의 사계절을 지나며 동경은 사랑이 된다.</p>
+          <p class="platform" data-t="springPlatforms">한국어 · 일본어 지원</p>
+          <div class="links">
+            <a href="https://store.steampowered.com/app/3304840/" target="_blank" rel="noopener">Steam</a>
+            <a href="https://store.onstove.com/ko/games/4440" target="_blank" rel="noopener">STOVE</a>
+            <a href="https://store.nintendo.co.kr/70010000135192" data-region="ko" target="_blank" rel="noopener">Nintendo Switch</a>
+            <a href="https://store-jp.nintendo.com/item/software/D70010000135190" data-region="ja" target="_blank" rel="noopener" hidden>Nintendo Switch</a>
+            <a href="https://apps.apple.com/kr/app/id6802963005" target="_blank" rel="noopener">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.UnnamedMoon.HaruNoOto" target="_blank" rel="noopener">Google Play</a>
+            <a href="https://www.youtube.com/watch?v=ik-Bp0I1h6E" target="_blank" rel="noopener" data-t="official">공식 PV</a>
+          </div>
+        </div>
+      </article>
+      <article id="hearts" class="game">
+        <div class="gallery" data-gallery="hearts">
+          <img src="assets/art-abbdaa0759d76782.jpg" width="2000" height="1125" loading="lazy" data-alt="heartsArt" alt="기계 손끝에 손을 뻗는 소녀">
+        </div>
+        <div class="description">
+          <div class="meta"><span data-t="target">개발 중 · 2027년 출시 목표</span><span data-t="heartsGenre">진료소 경영 시뮬레이션</span></div>
+          <h3 lang="en">RE:FURBISHED HEARTS</h3>
+          <p data-t="heartsStory">신네오도쿄 뒷골목의 작은 진료소. 환자의 사연과 예산에 맞춰 몸에 들어갈 부품을 고르고, 수술대 위에서 퍼즐처럼 맞춰 넣는다. 누구를 어떻게 치료할지, 그 선택에 따라 진료소의 내일이 달라진다.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" aria-labelledby="studio-title">
+      <div class="content">
+        <p class="section-title"><svg><use href="#star"/></svg>Studio</p>
+        <h2 id="studio-title" data-t="studioTitle">같은 하늘 아래, 다른 시대의 이야기</h2>
+        <p data-t="studioBody">오타쿠를 위한 게임을 만드는 스튜디오, 언네임드문입니다. 오늘의 교실에서 먼 미래의 도시까지, 우리 작품은 모두 하나의 세계를 공유합니다. 한 작품을 플레이한 분이 다음 작품에서 문득 낯익은 이름을 발견하는 순간을 위해 게임을 만듭니다.</p>
+      </div>
+    </section>
+    <section class="content" id="company" aria-labelledby="company-title">
+      <h2 class="section-title" id="company-title"><svg><use href="#star"/></svg>Company</h2>
       <dl>
-        <dt data-t="lblName">상호</dt>
-        <dd data-t="valName">언네임드문 주식회사<span class="sub">Unnamed Moon Inc.</span></dd>
-        <dt data-t="lblCeo">대표</dt>
-        <dd data-t="valCeo">김주윤<span class="sub">Juyoon Kim</span></dd>
-        <dt data-t="lblAddr">주소</dt>
-        <dd data-t="valAddr">경기도 구리시 건원대로 67, 한진빌딩 3층 5·6·8·11호 (인창동)<span class="sub">Rm 5, 6, 8, 11, 3F, Hanjin Bldg, 67 Geonwon-daero, Guri-si, Gyeonggi-do, Republic of Korea</span></dd>
-        <dt data-t="lblEmail">이메일</dt>
+        <dt data-t="company">상호</dt>
+        <dd data-t="companyName">언네임드문 주식회사 (Unnamed Moon Inc.)</dd>
+        <dt data-t="ceo">대표</dt>
+        <dd data-t="ceoName">김주윤 (Juyoon Kim)</dd>
+        <dt data-t="address">주소</dt>
+        <dd data-t="office">경기도 구리시 건원대로 67, 한진빌딩 3층 5·6·8·11호 (인창동)</dd>
+        <dt data-t="contact">이메일</dt>
         <dd><a href="mailto:ayla@unnamedmoon.com">ayla@unnamedmoon.com</a></dd>
       </dl>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-caption">
+    <button class="close-viewer" data-label="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+    <div class="enlarged"></div>
+    <div class="viewer-bar">
+      <button data-label="prevImage" aria-label="이전 장면"><svg class="back"><use href="#arrow"/></svg></button>
+      <span id="viewer-caption" aria-live="polite"></span>
+      <button data-label="nextImage" aria-label="다음 장면"><svg><use href="#arrow"/></svg></button>
     </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div>언네임드문 주식회사 · Unnamed Moon Inc.</div>
-    <div class="legal">© 2026 Unnamed Moon Inc. All rights reserved.</div>
-  </div>
-<a id="privacy-link" href="privacy.html?lang=ko" style="color:inherit">개인정보처리방침</a></footer>
-
-<script>
-/* ═══════════════════════════════════════════════════════
-   🌐 번역 사전 — 문구 수정은 전부 여기서!
-   ko = 한국어, ja = 日本語, en = English
-   HTML 태그(<strong>, <span class="sub">)는 그대로 두고
-   글자만 고치면 됩니다.
-   ═══════════════════════════════════════════════════════ */
-const i18n = {
-  ko: {
-    pageTitle: "언네임드문 주식회사 | Unnamed Moon Inc.",
-    metaDesc: "언네임드문 주식회사(Unnamed Moon Inc.)는 하나의 세계관으로 이어지는 내러티브 게임을 만드는 게임 스튜디오입니다.",
-    navAbout: "소개",
-    navGames: "게임",
-    navCompany: "회사 정보",
-    heroTitle: "언네임드문",
-    tagline: "오타쿠를 위한 게임을 만드는 스튜디오, 언네임드문입니다.",
-    aboutHeading: "같은 하늘 아래, 다른 시대의 이야기",
-    aboutP1: "<strong>언네임드문 주식회사</strong>는 한국과 일본 시장을 함께 겨냥한 내러티브 게임을 만드는 게임 스튜디오입니다.",
-    aboutP2: "우리의 모든 작품은 하나의 세계관을 공유합니다. 현대를 배경으로 한 이야기에서 먼 미래의 도시까지, 각 작품은 서로 다른 시대와 장르를 오가며 같은 세계의 조각을 비춥니다. 한 작품을 플레이한 사람이 다음 작품에서 낯익은 이름을 발견하는 순간을 위해 게임을 만듭니다.",
-    gamesHeading: "작품",
-    haruStatus: "출시작 · PC / Switch / Mobile",
-    haruTitle: "봄의 소리는 마치 너와 닮아서",
-    haruDesc: "일본의 여학교를 배경으로, 소녀와 소녀가 만나 서로를 통해 자신이 가고자 하는 길을 찾아 한발 한발 내딛어 가는 성장과 사랑의 과정을 담은 백합 키네틱 노벨. PC, Nintendo Switch, iOS, Android에서 만나보실 수 있습니다.",
-    trStatus: "개발 중 · 출시일 추후 안내",
-    trCatch: "밤을 걷는다, 피웅덩이 위를 달린다, 영원을 끊어낸다. 복수를 위한 날개는 꺾이지 않으니.",
-    trDesc: "박력 넘치는 액션을 중심으로 한 비주얼 노벨. 2명의 공략 가능한 히로인과 여러 갈래로 갈라지는 멀티 엔딩을 갖추고 있습니다.",
-    rhStatus: "개발 중 · 2027 출시 목표",
-    rhDesc: "신네오도쿄를 배경으로 한 의료 시뮬레이터.",
-    steamLink: "Steam에서 보기 →",
-    companyHeading: "회사 정보",
-    lblName: "상호",
-    valName: '언네임드문 주식회사<span class="sub">Unnamed Moon Inc.</span>',
-    lblCeo: "대표",
-    valCeo: '김주윤<span class="sub">Juyoon Kim</span>',
-    lblAddr: "주소",
-    valAddr: '경기도 구리시 건원대로 67, 한진빌딩 3층 5·6·8·11호 (인창동)<span class="sub">Rm 5, 6, 8, 11, 3F, Hanjin Bldg, 67 Geonwon-daero, Guri-si, Gyeonggi-do, Republic of Korea</span>',
-    lblEmail: "이메일"
-  },
-  ja: {
-    pageTitle: "Unnamed Moon Inc. | 언네임드문 주식회사",
-    metaDesc: "Unnamed Moon Inc.は、ひとつの世界観でつながるナラティブゲームを制作するゲームスタジオです。",
-    navAbout: "紹介",
-    navGames: "ゲーム",
-    navCompany: "会社情報",
-    heroTitle: "アンネームドムーン",
-    tagline: "オタクのためのゲームを作るスタジオ、Unnamed Moonです。",
-    aboutHeading: "同じ空の下、異なる時代の物語",
-    aboutP1: "<strong>Unnamed Moon Inc.</strong>は、韓国と日本の市場に向けたナラティブゲームを制作するゲームスタジオです。",
-    aboutP2: "私たちのすべての作品は、ひとつの世界観を共有しています。現代を舞台にした物語から遠い未来の都市まで、それぞれの作品は異なる時代とジャンルを行き来しながら、同じ世界のかけらを映し出します。ひとつの作品を遊んだ人が、次の作品で見覚えのある名前に出会う——その瞬間のために、私たちはゲームをつくっています。",
-    gamesHeading: "作品",
-    haruStatus: "発売中 · PC / Switch / Mobile",
-    haruTitle: "春の音はまるで君に似てて",
-    haruDesc: "日本の女学校を舞台に、少女と少女が出会い、お互いを通して自分の進みたい道を見つけ、一歩また一歩踏み出していく——成長と恋の過程を込めた百合キネティックノベル。PC、Nintendo Switch、iOS、Androidで配信中です。",
-    trStatus: "開発中 · 発売日未定",
-    trCatch: "夜を歩く、血だまりの上を走る、永遠を断ち切る。復讐のための翼は折れない。",
-    trDesc: "迫力のあるアクションを中心としたビジュアルノベル。二人の攻略可能なヒロインと、複数に分かれるマルチエンディングを備えています。",
-    rhStatus: "開発中 · 2027年発売目標",
-    rhDesc: "新ネオ東京を舞台にしたメディカルシミュレーター。",
-    steamLink: "Steamで見る →",
-    companyHeading: "会社情報",
-    lblName: "商号",
-    valName: 'Unnamed Moon Inc.<span class="sub">언네임드문 주식회사</span>',
-    lblCeo: "代表",
-    valCeo: 'Juyoon Kim<span class="sub">김주윤</span>',
-    lblAddr: "所在地",
-    valAddr: 'Rm 5, 6, 8, 11, 3F, Hanjin Bldg, 67 Geonwon-daero, Guri-si, Gyeonggi-do, Republic of Korea',
-    lblEmail: "メール"
-  },
-  en: {
-    pageTitle: "Unnamed Moon Inc.",
-    metaDesc: "Unnamed Moon Inc. is a game studio crafting narrative games connected by a single universe.",
-    navAbout: "About",
-    navGames: "Games",
-    navCompany: "Company",
-    heroTitle: "UNNAMED MOON",
-    tagline: "Unnamed Moon — a studio making games for otaku.",
-    aboutHeading: "Different eras, one sky",
-    aboutP1: "<strong>Unnamed Moon Inc.</strong> is a game studio creating narrative games for both the Korean and Japanese markets.",
-    aboutP2: "All of our titles share a single universe. From stories set in the present day to cities in the distant future, each work reflects a fragment of the same world across different eras and genres. We make games for the moment a player finds a familiar name in the next title.",
-    gamesHeading: "Our Games",
-    haruStatus: "Out now · PC / Switch / Mobile",
-    haruTitle: "The Sound of Spring Is Like You",
-    haruDesc: "A yuri kinetic novel set in a Japanese girls' school: two girls meet and, through each other, find the paths they want to walk — a story of growth and love. Available on PC, Nintendo Switch, iOS and Android.",
-    trStatus: "In development · Release date TBA",
-    trCatch: "Walk the night, run across pools of blood, sever eternity — for the wings of vengeance do not break.",
-    trDesc: "An action-driven visual novel featuring two romanceable heroines and branching multiple endings.",
-    rhStatus: "In development · Targeting 2027",
-    rhDesc: "A medical simulator set in Shin Neo-Tokyo.",
-    steamLink: "View on Steam →",
-    companyHeading: "Company",
-    lblName: "Company",
-    valName: 'Unnamed Moon Inc.<span class="sub">언네임드문 주식회사</span>',
-    lblCeo: "CEO",
-    valCeo: "Juyoon Kim",
-    lblAddr: "Address",
-    valAddr: "Rm 5, 6, 8, 11, 3F, Hanjin Bldg, 67 Geonwon-daero, Guri-si, Gyeonggi-do, Republic of Korea",
-    lblEmail: "Email"
-  }
-};
-
-/* ── 언어 적용 로직 (수정할 필요 없음) ── */
-const haruCovers = { ko: "assets/art-3144eed668fe685d.jpg", ja: "assets/art-60220e59cf63f6b4.jpg", en: "assets/art-d43bff7c429fa816.jpg" };
-function setLang(code) {
-const pl=document.getElementById('privacy-link'); if(pl){pl.textContent=({ko:'개인정보처리방침',ja:'プライバシーポリシー',en:'Privacy Policy'})[code]||'Privacy Policy';pl.href='privacy.html?lang='+code;}
-  const languageNotes = {
-    ko: '',
-    ja: '',
-    en: 'Game languages: Korean and Japanese'
-  };
-  document.getElementById('haru-languages').textContent = languageNotes[code] || ''; document.getElementById('haru-languages').hidden = code !== 'en';
-  const krLink = '<a class="link" href="https://store.nintendo.co.kr/70010000135192" target="_blank" rel="noopener">Nintendo Switch (Korea) ↗</a>';
-  const jpLink = '<a class="link" href="https://store-jp.nintendo.com/item/software/D70010000135190" target="_blank" rel="noopener">Nintendo Switch (Japan) ↗</a>';
-  document.getElementById('nintendo-links').innerHTML = code === 'en' ? krLink + ' ' + jpLink : code === 'ja' ? jpLink.replace('(Japan)', '日本') : krLink.replace('(Korea)', '한국');
-
-  const cover = document.getElementById("haru-cover");
-  if (cover) cover.src = haruCovers[code] || haruCovers.ko;
-  const dict = i18n[code] || i18n.ko;
-  document.querySelectorAll("[data-t]").forEach(el => {
-    const key = el.getAttribute("data-t");
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
-  });
-  document.documentElement.lang = code;
-  document.title = dict.pageTitle;
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", dict.metaDesc);
-  document.querySelectorAll(".lang button").forEach(b => {
-    b.classList.toggle("on", b.getAttribute("data-lang") === code);
-  });
-  try { localStorage.setItem("umLang", code); } catch (e) {}
-}
-
-document.querySelectorAll(".lang button").forEach(b => {
-  b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
-});
-
-/* 첫 방문: 저장된 선택 → 브라우저 언어 → 영어 순으로 결정 */
-(function () {
-  let saved = null;
-  try { saved = localStorage.getItem("umLang"); } catch (e) {}
-  if (saved && i18n[saved]) { setLang(saved); return; }
-  const nav = (navigator.language || "").toLowerCase();
-  if (nav.startsWith("ko")) setLang("ko");
-  else if (nav.startsWith("ja")) setLang("ja");
-  else setLang("en");
-})();
-</script>
-
+  </dialog>
+  <footer>
+    <div class="content">
+      <a href="#top" class="brand"><img src="assets/studio.webp" width="620" height="137" alt="Unnamed Moon"></a>
+      <small>© 2026 Unnamed Moon Inc. All rights reserved.</small>
+      <a id="privacy-link" href="privacy.html?lang=ko" data-t="privacy">개인정보처리방침</a>
+      <a href="#top" class="to-top" data-label="top" aria-label="맨 위로"><svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>
